@@ -1,0 +1,274 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    color: #333;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #667eea;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9em;
+    transition: background-color 0.3s;
+}
+
+.back-button:hover {
+    background-color: #5568d3;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.player-turn, .game-status {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+#current-player {
+    color: #667eea;
+}
+
+#game-status {
+    color: #333;
+}
+
+.chess-board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 1;
+    margin: 0 auto 20px;
+    border: 3px solid #333;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.square {
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(2em, 8vw, 3.5em);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.square.light {
+    background-color: #f0d9b5;
+}
+
+.square.dark {
+    background-color: #b58863;
+}
+
+.square.selected {
+    background-color: #7fc97f !important;
+    box-shadow: inset 0 0 0 3px #4caf50;
+}
+
+.square.valid-move {
+    position: relative;
+}
+
+.square.valid-move::after {
+    content: '';
+    position: absolute;
+    width: 25%;
+    height: 25%;
+    background-color: rgba(76, 175, 80, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.square.valid-move.has-piece::after {
+    width: 85%;
+    height: 85%;
+    background-color: transparent;
+    border: 4px solid rgba(76, 175, 80, 0.6);
+    border-radius: 50%;
+}
+
+.square:active {
+    transform: scale(0.95);
+}
+
+.piece {
+    pointer-events: none;
+}
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    padding: 12px 24px;
+    font-size: 1em;
+    font-weight: bold;
+    color: white;
+    background-color: #667eea;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.control-btn:hover {
+    background-color: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+.captured-pieces {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.captured-section {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.captured-section h3 {
+    font-size: 1em;
+    margin-bottom: 10px;
+    color: #333;
+    text-align: center;
+}
+
+.captured-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-height: 40px;
+    justify-content: center;
+}
+
+.captured-piece {
+    font-size: 1.5em;
+    opacity: 0.6;
+}
+
+/* Mobile optimizations */
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    .game-info {
+        flex-direction: column;
+        gap: 5px;
+        padding: 10px;
+    }
+
+    .player-turn, .game-status {
+        font-size: 1em;
+    }
+
+    .chess-board {
+        border: 2px solid #333;
+    }
+
+    .square {
+        font-size: clamp(1.5em, 10vw, 2.5em);
+    }
+
+    .control-btn {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+
+    .captured-pieces {
+        grid-template-columns: 1fr;
+    }
+
+    .captured-piece {
+        font-size: 1.2em;
+    }
+}
+
+@media (max-width: 400px) {
+    body {
+        padding: 5px;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 1.3em;
+    }
+
+    .back-button {
+        padding: 6px 12px;
+        font-size: 0.8em;
+    }
+
+    .square {
+        font-size: clamp(1.2em, 8vw, 2em);
+    }
+}
